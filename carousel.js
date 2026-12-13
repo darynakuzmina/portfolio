@@ -11,69 +11,69 @@ const PROJECTS = [
     title: 'Website for Kunsthaus Hamburg',
     href: 'project-01.html',
     cards: [
-      { video: 'politicsofloveloop.mov' },
-      { img: 'showcase.jpg' },
+      { video: 'cards/politicsofloveloop-card.mp4' },
+      { img: 'cards/showcase.jpg' },
     ],
   },
   {
     title: 'Branding for Motriè',
     href: 'project-02.html',
     cards: [
-      { video: 'motrieloop.mov' },
-      { img: 'citrus.jpg' },
-      { video: 'insta2.mov' },
+      { video: 'cards/motrieloop-card.mp4' },
+      { img: 'cards/citrus.jpg' },
+      { video: 'cards/insta2-card.mp4' },
     ],
   },
   {
     title: 'Identity for Art Exhibition',
     href: 'project-03.html',
     cards: [
-       { video: 'slime.mp4' },
+       { video: 'cards/slime-card.mp4' },
     ],
   },
   {
     title: 'Conceptual Website for an Exhibition "9 to 5"',
     href: 'project-04.html',
     cards: [
-      { video: '9to5loop.mov' },
-      { img: 'artists.jpg' },
+      { video: 'cards/9to5loop-card.mp4' },
+      { img: 'cards/artists.jpg' },
     ],
   },
   {
     title: 'Editorial Design for Being(s)',
     href: 'project-05.html',
     cards: [
-      { img: 'beings.jpg' },
-      { img: 'article.jpg' },
+      { img: 'cards/beings.jpg' },
+      { img: 'cards/article.jpg' },
     ],
   },
   {
     title: 'Brand Identity for a Clothing Brand',
     href: 'project-06.html',
     cards: [
-      { img: 'poster1.jpg' },
-      { video: 'reshotka.MOV' },
+      { img: 'cards/poster1.jpg' },
+      { video: 'cards/reshotka-card.mp4' },
     ],
   },
   {
     title: 'Your Digital Aura Extraction Machine',
     href: 'project-07.html',
     cards: [
-      { video: 'aura2.MOV' },
+      { video: 'cards/aura2-card.mp4' },
     ],
   },
   {
     title: 'Social media posts for Spilno',
     href: 'project-07.html?to=2',
     cards: [
-      { video: 'socials3.mp4' },
+      { video: 'cards/socials3-card.mp4' },
     ],
   },
   {
     title: 'Portfolio Website for a Photographer',
     href: 'project-07.html?to=4',
     cards: [
-      { video: 'portfolioloop.mov' },
+      { video: 'cards/portfolioloop-card.mp4' },
     ],
   },
 ];
@@ -131,6 +131,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---- loading gate: the ring appears once, fully built, when every card has loaded ---- */
+  let pending = queue.length;
+  let revealed = false;
+  stage.style.opacity = '0';
+  stage.style.transition = 'opacity 0.7s ease';
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    requestAnimationFrame(() => { layout(); stage.style.opacity = '1'; });
+  }
+  function markReady(card) {
+    if (card.done) return;
+    card.done = true;
+    if (--pending <= 0) reveal();
+  }
+  setTimeout(reveal, 5000);   // never wait longer than this, even if a file is slow or missing
+
   /* Every card keeps its own proportions: same height, own width. */
   const cards = queue.map(({ project, media }) => {
     const a = document.createElement('a');
@@ -147,19 +164,24 @@ document.addEventListener('DOMContentLoaded', () => {
       mediaEl = document.createElement('video');
       mediaEl.autoplay = true; mediaEl.muted = true; mediaEl.loop = true;
       mediaEl.playsInline = true;
+      mediaEl.preload = 'auto';
       mediaEl.setAttribute('muted', '');
       const s = document.createElement('source');
       s.src = media.video;
       s.type = 'video/mp4';
       mediaEl.appendChild(s);
       mediaEl.addEventListener('loadedmetadata', () => measure(card, mediaEl));
+      mediaEl.addEventListener('loadeddata', () => { measure(card, mediaEl); markReady(card); });
+      mediaEl.addEventListener('error', () => markReady(card));
+      s.addEventListener('error', () => markReady(card));   // a missing file reports on the <source>
     } else {
       mediaEl = document.createElement('img');
       mediaEl.src = media.img;
       mediaEl.alt = '';
       mediaEl.draggable = false;
-      mediaEl.addEventListener('load', () => measure(card, mediaEl));
-      if (mediaEl.complete) measure(card, mediaEl, true);
+      mediaEl.addEventListener('load', () => { measure(card, mediaEl); markReady(card); });
+      mediaEl.addEventListener('error', () => markReady(card));
+      if (mediaEl.complete) { measure(card, mediaEl, true); markReady(card); }
     }
     face.appendChild(mediaEl);
     ring.appendChild(a);
