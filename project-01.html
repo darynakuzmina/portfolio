@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politics Of Love — Lola La</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="projects-page">
+  <div class="screen-wrap">
+    <div class="screen-content">
+      <a class="back-link" href="index.html">← Back</a>
+
+      <div class="project-detail">
+        <!-- LEFT: stays in place, does not scroll -->
+        <aside class="project-info">
+          <h1 class="project-title">Politics Of Love</h1>
+
+          <p class="project-meta">
+  <span>For: Kunsthaus Hamburg</span>
+  <span>Year: 2024</span>
+  <span>Responsibilities: website development/UI design </span>
+</p>
+          <div class="project-description">
+            <p>
+              Politics of Love is a digital publishing website that was developed for an exhibition at Kunsthaus Hamburg. 
+               Through website's layout and design choises it addresses the topics such as diversity of intimacy, the common good and the richness of multi-perspectival experience. 
+               The website invites the visitors to delve into the text-based part of an exhibition presented in a form of an introduction text, essays, interviews, as well as showcases the participating artists and their artworks.
+            </p>
+            <p>Designed and prototyped with Figma.</p>
+          </div>
+        </aside>
+
+        <!-- RIGHT: the scrollable gallery. -->
+        <div class="project-visuals">
+          <video class="project-visual rounded-corners stroke" autoplay muted loop playsinline>
+            <source src="politicsoflove.mp4" type="video/mp4" />
+          </video>
+
+           <!-- Caption for the opening video -->
+          <div class="project-caption">
+            <p class="project-caption-text">Website recording</p>
+          </div>
+
+          <!-- Four items side by side (mobile video + three
+               screenshots), instead of stacked full-width like the
+               main video above — see .project-visual-row in
+               style.css. Swap each placeholder for your real file. -->
+          <div class="project-visual-row">
+            <div class="mobile-video-frame">
+              <video autoplay muted loop playsinline>
+                <source src="mobilevideo.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <img class="project-visual-row-item" src="Coverpage.png" alt="Mobile home screen" />
+            <img class="project-visual-row-item" src="Indexpage.png" alt="Mobile home screen" />
+            <img class="project-visual-row-item" src="Artistfilter.png" alt="Mobile home screen" />
+          </div>
+
+          <img class="project-visual" src="1.png" alt="Describe this image" />
+          <img class="project-visual" src="intro.png" alt="Describe this image" />
+          <img class="project-visual" src="filter.png" alt="Describe this image" />
+          <img class="project-visual" src="showcase.jpg" alt="Describe this image" />
+        </div>
+        
+      </div>
+    </div>
+
+    <img class="screen-frame" src="screen.png" alt="" aria-hidden="true" />
+  </div>
+
+     <script src="script.js"></script>
+   <script src="project-strip.js"></script>
+   <script src="pull-home.js"></script>
+</body>
+</html>

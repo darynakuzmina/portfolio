@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reshotka — Lola La</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="projects-page">
+  <div class="screen-wrap">
+    <div class="screen-content">
+      <a class="back-link" href="index.html">← Back</a>
+
+      <div class="project-detail">
+        <!-- LEFT: stays in place, does not scroll -->
+        <aside class="project-info">
+          <h1 class="project-title">Reshotka</h1>
+
+          <p class="project-meta">
+            <span>For: Clothing brand </span>
+            <span>Year: 2021</span>
+            <span>Responsibilities: brand identity, website design </span>
+          </p>
+
+          <div class="project-description">
+            <p>
+              Brand identity as well as website design and prototyping for the clothing brand Reshotka.
+            </p>
+          </div>
+        </aside>
+
+        <!-- RIGHT: the scrollable gallery. There is exactly ONE
+             project-visuals div; everything on the right goes inside it. -->
+        <div class="project-visuals">
+
+            <!-- Two pictures side by side -->
+          <div class="magazine-pair">
+            <img class="project-visual" src="poster1.jpg" alt="Poster" />
+            <img class="project-visual" src="poster2.jpg" alt="Poster 2" />
+          </div>
+
+          <!-- Caption for the pair -->
+          <div class="project-caption">
+            <p class="project-caption-text">Posters</p>
+          </div>
+          
+          <video class="project-visual rounded-corners stroke" autoplay muted loop playsinline>
+            <source src="reshotka.MOV" type="video/mp4" />
+          </video>
+
+          <!-- Caption for the opening video -->
+          <div class="project-caption">
+            <p class="project-caption-text">Website recording</p>
+          </div>
+
+          <img class="project-visual" src="gif superb.gif" alt="Describe the animation" />
+
+          <!-- Business cards: front and back, shown smaller (card-pair) -->
+          <div class="magazine-pair card-pair">
+            <img class="project-visual" src="cardfront.jpg" alt="Business card front" />
+            <img class="project-visual" src="cardback.jpg" alt="Business card back" />
+          </div>
+
+          <!-- Caption for the business cards -->
+          <div class="project-caption">
+            <p class="project-caption-text">Business cards</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <img class="screen-frame" src="screen.png" alt="" aria-hidden="true" />
+  </div>
+
+  <script src="script.js"></script>
+  <script src="project-strip.js"></script>
+  <script src="pull-home.js"></script>
+</body>
+</html>

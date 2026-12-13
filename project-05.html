@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Being(s) — Lola La</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="projects-page">
+  <div class="screen-wrap">
+    <div class="screen-content">
+      <a class="back-link" href="index.html">← Back</a>
+
+      <div class="project-detail">
+        <!-- LEFT: stays in place, does not scroll -->
+        <aside class="project-info">
+          <h1 class="project-title">Being(s): Artistic  Research  Magazine</h1>
+
+          <p class="project-meta">
+            <span>For: HFBK Hamburg </span>
+            <span>Year: 2025</span>
+            <span>Responsibilities: Editorial design </span>
+          </p>
+
+          <div class="project-description">
+            <p>
+              A conceptual digital publication built around the non-linearity,
+              looping, and time pressure, as part of the HFBK curated exhibition. Designed and prototyped with Figma.
+            </p>
+          </div>
+        </aside>
+
+        <!-- RIGHT: the scrollable gallery. -->
+        <div class="project-visuals">
+          <!-- Opening: front and back cover side by side (1460 x 1880).
+               Swap each placeholder div for a real image, e.g.
+               <img class="project-visual rounded-corners stroke" src="cover-front.jpg" alt="Front cover" /> -->
+          <div class="magazine-pair">
+             <img class="project-visual" src="beings.jpg" alt="Front cover of the Being(s) magazine" />
+            <img class="project-visual" src="beingsback.jpg" alt="Back cover of the Being(s) magazine" />
+          </div>
+
+          <!-- Caption -->
+          <div class="project-caption">
+            <p class="project-caption-text">Magazine cover</p>
+          </div>
+
+          <img class="project-visual" src="intro.jpg" alt="Describe this image" />
+          <img class="project-visual" src="article.jpg" alt="Describe this image" />
+          <img class="project-visual" src="pagetwo.jpg" alt="Describe this image" />
+         <img class="project-visual" src="lastpage.jpg" alt="Describe this image" />
+        </div>
+      </div>
+    </div>
+
+    <img class="screen-frame" src="screen.png" alt="" aria-hidden="true" />
+  </div>
+
+     <script src="script.js"></script>
+   <script src="project-strip.js"></script>
+   <script src="pull-home.js"></script>
+</body>
+</html>

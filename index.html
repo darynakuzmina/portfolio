@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lola La — Graphic &amp; Web Designer (rotating option)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Carousel version of the main page: carousel.css / carousel.js build the rotating gallery. -->
+  <link rel="stylesheet" href="style.css" />
+
+ <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+ <link rel="icon" href="favicon.ico" sizes="32x32" />
+ <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="carousel.css" />
+</head>
+<body>
+
+  <header class="header reveal">
+    <p class="bio">
+      Daryna Kuzmina is a Hamburg-based graphic- and web designer working across<br />
+      editorials, branding, social media management, and digital interface design.
+    </p>
+    <a class="cv-button" href="cv.html">CV</a>
+  </header>
+
+  <main class="hero ring-hero reveal">
+    <!-- The cards are built by carousel.js from the list at the top of
+         that file. -->
+    <div class="ring-stage" id="ringStage" aria-label="Selected projects">
+      <div class="ring" id="ring"></div>
+    </div>
+    <p class="ring-caption" aria-live="polite"><span id="ringTitle">&nbsp;</span></p>
+  </main>
+
+  <footer class="footer reveal">
+    <p class="footer-name">Daryna Kuzmina</p>
+    <a class="footer-email" href="mailto:darinka.kuzmina@gmail.com">darinka.kuzmina@gmail.com</a>
+    <p class="footer-fun">Press the button on the right if you feel like resting from looking at the screen.</p>
+  </footer>
+
+  <div class="crt-flicker" aria-hidden="true"></div>
+
+  <button
+    class="power-button"
+    type="button"
+    aria-label="Flicker the screen"
+    title="Flicker the screen"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M12 2 V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+      <circle cx="12" cy="13.5" r="8" stroke="currentColor" stroke-width="2" fill="none" />
+    </svg>
+  </button>
+
+  <div class="page-transition" aria-hidden="true">
+    <div class="transition-square"></div>
+  </div>
+
+     <script src="script.js"></script>
+   <script src="project-strip.js"></script>
+  <script src="carousel.js"></script>
+</body>
+</html>

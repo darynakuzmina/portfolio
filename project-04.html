@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politics Of Love — Lola La</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="projects-page">
+  <div class="screen-wrap">
+    <div class="screen-content">
+      <a class="back-link" href="index.html">← Back</a>
+
+      <div class="project-detail">
+        <!-- LEFT: stays in place, does not scroll -->
+        <aside class="project-info">
+          <h1 class="project-title">9 to 5 – A Question of Time</h1>
+
+          <p class="project-meta">
+  <span>For: HFBK Hamburg </span>
+  <span>Year: 2025</span>
+  <span>Responsibilities: UI design, prototyping </span>
+</p>
+
+          <div class="project-description">
+            <p>
+             A conceptual website built around various aspects of temporality, looping, narratives of linearity and chronology, finiteness, working conditions and time pressure. Created as part of the curated exhibition "9 tot 5 – A Question of Time" at the ICAT - Institute for Contemporary Art & Transfer of the HFBK Hamburg.
+            </p>
+            <p>Designed and prototyped with Figma.</p>
+          </div>
+        </aside>
+
+        <!-- RIGHT: the scrollable gallery. -->
+        <div class="project-visuals">
+          <video class="project-visual rounded-corners" autoplay muted loop playsinline>
+            <source src="9to5.MOV" type="video/mp4" />
+          </video>
+
+          <!-- Caption for the opening video -->
+          <div class="project-caption">
+            <p class="project-caption-text">Website recording</p>
+          </div>
+
+          <!-- Four items side by side (mobile video + three
+               screenshots), instead of stacked full-width like the
+               main video above — see .project-visual-row in
+               style.css. Swap each placeholder for your real file. -->
+
+          <img class="project-visual rounded-corners stroke" src="Title.jpg" alt="Describe this image" />
+          <img class="project-visual rounded-corners stroke" src="impressum.jpg" alt="Describe this image" />
+          <img class="project-visual rounded-corners stroke" src="artists.jpg" alt="Describe this image" />
+          <img class="project-visual rounded-corners stroke" src="LLL.jpg" alt="Describe this image" />.    
+        </div>
+      </div>
+    </div>
+
+    <img class="screen-frame" src="screen.png" alt="" aria-hidden="true" />
+  </div>
+
+     <script src="script.js"></script>
+   <script src="project-strip.js"></script>
+   <script src="pull-home.js"></script>
+</body>
+</html>

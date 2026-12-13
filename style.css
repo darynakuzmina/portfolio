@@ -1,0 +1,1796 @@
+/* ===== Design tokens ===== */
+:root {
+  --paper: #ffffff;
+  --ink: #14130f;
+}
+
+* {
+  box-sizing: border-box;
+  cursor: inherit;
+}
+
+/* Highlighted/selected text everywhere on the site (dragging the
+   cursor across a paragraph, Cmd/Ctrl+A, etc.) — overrides the
+   browser's default blue. Two rules, not one shared selector:
+   ::-moz-selection and ::selection must be written separately or
+   Firefox drops the whole rule as invalid. */
+::selection {
+  background: rgba(128, 128, 128, 0.35);
+  color: inherit;
+}
+
+::-moz-selection {
+  background: rgba(128, 128, 128, 0.35);
+  color: inherit;
+}
+
+/* Visuals aren't selectable: no highlight tint over images, videos or
+   the hover canvas, and they can't be click-selected or dragged. */
+img,
+video,
+canvas {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+img::selection,
+video::selection,
+canvas::selection {
+  background: transparent;
+}
+
+img::-moz-selection,
+video::-moz-selection,
+canvas::-moz-selection {
+  background: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 19' width='14' height='24' shape-rendering='crispEdges' fill='%2314130f'><rect x='0' y='0' width='1' height='1'/><rect x='0' y='1' width='2' height='1'/><rect x='0' y='2' width='3' height='1'/><rect x='0' y='3' width='4' height='1'/><rect x='0' y='4' width='5' height='1'/><rect x='0' y='5' width='6' height='1'/><rect x='0' y='6' width='7' height='1'/><rect x='0' y='7' width='8' height='1'/><rect x='0' y='8' width='9' height='1'/><rect x='0' y='9' width='10' height='1'/><rect x='0' y='10' width='11' height='1'/><rect x='0' y='11' width='7' height='1'/><rect x='0' y='12' width='5' height='1'/><rect x='0' y='13' width='2' height='1'/><rect x='3' y='13' width='4' height='1'/><rect x='0' y='14' width='1' height='1'/><rect x='4' y='14' width='4' height='1'/><rect x='4' y='15' width='4' height='1'/><rect x='5' y='16' width='4' height='1'/><rect x='5' y='17' width='4' height='1'/><rect x='6' y='18' width='2' height='1'/></svg>") 0 0, auto;
+}
+
+body.crt-off {
+  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 19' width='14' height='24' shape-rendering='crispEdges' fill='%23ffffff'><rect x='0' y='0' width='1' height='1'/><rect x='0' y='1' width='2' height='1'/><rect x='0' y='2' width='3' height='1'/><rect x='0' y='3' width='4' height='1'/><rect x='0' y='4' width='5' height='1'/><rect x='0' y='5' width='6' height='1'/><rect x='0' y='6' width='7' height='1'/><rect x='0' y='7' width='8' height='1'/><rect x='0' y='8' width='9' height='1'/><rect x='0' y='9' width='10' height='1'/><rect x='0' y='10' width='11' height='1'/><rect x='0' y='11' width='7' height='1'/><rect x='0' y='12' width='5' height='1'/><rect x='0' y='13' width='2' height='1'/><rect x='3' y='13' width='4' height='1'/><rect x='0' y='14' width='1' height='1'/><rect x='4' y='14' width='4' height='1'/><rect x='4' y='15' width='4' height='1'/><rect x='5' y='16' width='4' height='1'/><rect x='5' y='17' width='4' height='1'/><rect x='6' y='18' width='2' height='1'/></svg>") 0 0, auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+
+/* ===== One-time entrance ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.is-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ===== Header grid ===== */
+.header {
+  padding: 1.4rem 6rem 1.6rem 1.4rem;
+  font-size: 0.85rem;
+}
+
+.bio {
+  margin: 0;
+  line-height: 1.4;
+  max-width: 78ch;
+}
+
+.cv-button {
+  position: fixed;
+  z-index: 40;
+  top: 1.3rem;
+  right: 1.4rem;
+  background: none;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cv-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ===== Hero: hand-drawn computer, doubling as the way into Projects ===== */
+.hero {
+  flex: 1;
+  min-height: 56vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 4vw;
+}
+
+.computer-button {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  transition: transform 0.25s ease;
+}
+
+.computer-button:hover,
+.computer-button:focus-visible {
+  transform: scale(1.04);
+}
+
+.computer-drawing {
+  display: block;
+  width: min(66vw, 460px);
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.computer-hint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.computer-hint.is-visible {
+  opacity: 1;
+}
+
+/* ===== Footer grid ===== */
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.6fr 1.2fr;
+  gap: 2rem;
+  align-items: end;
+  padding: 2rem 1.4rem 1.4rem;
+  font-size: 0.85rem;
+}
+
+.footer-name {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+}
+
+.footer-welcome {
+  margin: 0;
+  max-width: 26ch;
+}
+
+.footer-email {
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.footer-email:hover {
+  text-decoration: underline;
+}
+
+.footer-fun {
+  margin: 0 4rem 0 0;
+  max-width: 34ch;
+  text-align: right;
+  justify-self: end;
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding: 1.4rem 5vw;
+  }
+
+  .cv-button {
+    top: 1.4rem;
+    right: 5vw;
+  }
+
+  .bio {
+    margin-right: 3.2rem;
+  }
+
+  .computer-drawing {
+    width: min(78vw, 300px);
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 1.6rem 5vw 2.2rem;
+  }
+
+  .footer-email,
+  .footer-fun {
+    text-align: left;
+    justify-self: start;
+    margin: 0;
+  }
+}
+
+/* ===== Page transition ===== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.page-transition.is-active {
+  pointer-events: auto;
+}
+
+.transition-square {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  background: var(--ink);
+  transform: scale(0);
+  transform-origin: center;
+}
+
+.page-transition.is-growing .transition-square {
+  transition: transform 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition.is-growing .transition-square {
+    transition: none;
+  }
+}
+
+/* ===== Projects page (screen.png frame + file grid) ===== */
+
+body.projects-page {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0;
+  background: #e6e6e2;
+  animation: page-fade-in 0.5s ease both;
+}
+
+/* Opt-in dark comparison for a single page — add "dark-mode" to that
+   page's <body class="projects-page dark-mode"> to try it, remove it
+   to go back. Flipping just --ink (the variable almost all text,
+   borders and the screen-content color already use) is enough to
+   turn the whole page's text/strokes white automatically — only the
+   background itself needs its own override below. Nothing else on
+   the site is affected; this class only exists on whichever page you
+   add it to. */
+body.projects-page.dark-mode {
+  background: #0a0a0a;
+  --ink: #f5f5f0;
+}
+
+/* screen.png itself is a white-filled drawing with black linework —
+   great on the site's light background, but a harsh bright-white
+   shape against a black page. Inverting it swaps that to a
+   black-filled monitor with white linework instead, so the frame
+   matches the dark background rather than fighting it. */
+body.projects-page.dark-mode .screen-frame {
+  filter: invert(1);
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.screen-wrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.screen-content {
+  position: absolute;
+  left: 4%;
+  right: 5%;
+  top: 7%;
+  bottom: 10%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4% 2%;
+  overflow: hidden;
+}
+
+.back-link {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  text-decoration: none;
+  margin-bottom: 0.6rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.screen-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+}
+
+.project-grid {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0.4rem 3.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: 1.6rem 1rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-decoration: none;
+  font-size: 0.78rem;
+}
+
+.project-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ink) 0,
+    var(--ink) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+  transition: filter 0.25s ease;
+}
+
+/* Hover: no dimming any more. script.js lays a pixelated copy of the
+   thumbnail (a <canvas>) and the project title over it. */
+.thumb-wrap {
+  position: relative;
+  display: block;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.thumb-pixels {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.thumb-pixels.is-on {
+  opacity: 1;
+}
+
+.thumb-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.thumb-title span {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.thumb-wrap.is-hovered .thumb-title {
+  opacity: 1;
+}
+
+/* A real <video> standing in as a thumbnail (project 01's overview
+   tile) instead of the hatched placeholder <span>. Keeps the same
+   4:3 box, border and hover dim as every other thumbnail — only
+   object-fit: cover is added, which crops the video to completely
+   fill that box rather than preserving its own native ratio (a
+   portrait phone-recording video would otherwise letterbox badly at
+   4:3). */
+video.project-thumb,
+img.project-thumb {
+  object-fit: cover;
+}
+
+.project-item:hover .project-name,
+.project-item:focus-visible .project-name {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem 0.6rem;
+  }
+
+  .screen-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-name {
+    font-size: 0.68rem;
+  }
+}
+
+/* ===== CRT power-flicker button ===== */
+.power-button {
+  position: fixed;
+  z-index: 210;
+  bottom: 1.3rem;
+  right: 1.4rem;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.power-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: scale(1.06);
+}
+
+.power-button:active {
+  transform: scale(0.94);
+}
+
+.power-button.is-off,
+.power-button.is-off:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+@media (max-width: 700px) {
+  .power-button {
+    right: 5vw;
+    bottom: 1.8rem;
+  }
+}
+
+.crt-flicker {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  opacity: 0;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.crt-flicker.is-turning-off {
+  animation: crt-power-off 0.6s ease forwards;
+  pointer-events: auto;
+}
+
+@keyframes crt-power-off {
+  0% {
+    opacity: 0;
+    background: var(--paper);
+  }
+  12% {
+    opacity: 0.95;
+    background: var(--paper);
+  }
+  35% {
+    opacity: 1;
+    background: var(--ink);
+  }
+  100% {
+    opacity: 1;
+    background: var(--ink);
+  }
+}
+
+.crt-flicker.is-off-static {
+  opacity: 1;
+  background: var(--ink);
+  pointer-events: auto;
+}
+
+.crt-flicker.is-turning-on {
+  animation: crt-power-on 0.6s ease forwards;
+  pointer-events: auto;
+}
+
+@keyframes crt-power-on {
+  0% {
+    opacity: 1;
+    background: var(--ink);
+  }
+  20% {
+    opacity: 1;
+    background: var(--paper);
+  }
+  100% {
+    opacity: 0;
+    background: var(--paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-flicker.is-turning-off,
+  .crt-flicker.is-turning-on {
+    animation: none;
+  }
+}
+
+/* ===== CV page ===== */
+body.cv-page {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  padding: 1.6rem 2.4rem 4rem;
+}
+
+body.cv-page .back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.cv {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.cv-header {
+  margin-bottom: 2.6rem;
+}
+
+.cv-name {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+}
+
+.cv-role {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.cv-contact {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.cv-contact a {
+  text-decoration: none;
+}
+
+.cv-contact a:hover {
+  text-decoration: underline;
+}
+
+.cv-contact span[aria-hidden] {
+  margin: 0 0.4em;
+}
+
+.cv-section {
+  margin-bottom: 2.4rem;
+}
+
+.cv-section h2 {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.5rem;
+}
+
+.cv-section p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.cv-entry {
+  margin-bottom: 1.6rem;
+}
+
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.cv-entry-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.cv-dates {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.cv-subline {
+  margin: 0.15rem 0 0.6rem;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.cv-entry ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.cv-entry li + li {
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 700px) {
+  body.cv-page {
+    padding: 1.4rem 5vw 3rem;
+  }
+
+  .cv-entry-head {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
+
+/* ===== Individual project pages: fixed description, scrolling gallery ===== */
+.project-detail {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 2.4rem;
+}
+
+.project-info {
+  flex: 0 0 32%;
+  max-width: 360px;
+  overflow: hidden;
+}
+
+.project-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+}
+
+/* The details block above the description: one labeled line per
+   <span> (For / Year / Responsibilities), stacked under each other.
+   Normal small text size — it takes up more room by being stacked,
+   not by being bigger. */
+.project-meta {
+  margin: 0 0 1.4rem;
+  font-size: 0.8rem;
+  line-height: 1.15;
+}
+
+.project-meta span {
+  display: block;
+}
+
+.project-description p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.project-description p + p {
+  margin-top: 0.5rem;
+}
+
+/* A strip of items side by side (e.g. phone-mockup video + three
+   screenshots), instead of the usual full-width stacked items.
+   Grid, not flex, so every item gets the same column width
+   regardless of content type. Deliberately no overflow-x/y here —
+   see .project-visuals for why that's a trap for this layout. */
+.project-visual-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+}
+
+.project-visual-row-item {
+  width: 100%;
+  height: clamp(220px, 32vw, 420px);
+  display: block;
+  object-fit: cover;
+}
+
+/* Dedicated to the mobile-video thumbnail in the row only — not
+   shared with .rounded-corners/.stroke or anything else, so its size
+   and rounding can be tuned here without touching any other element.
+   Browsers don't always size a <video>'s own box to a CSS height as
+   reliably as they do an <img>'s, so this wraps it in a plain div
+   that's explicitly sized + clipped: the div sizes exactly like the
+   image cells next to it (same height as .project-visual-row-item
+   above, so it lines up with them), and overflow: hidden guarantees
+   nothing escapes it regardless of the video's own sizing quirks.
+   Change the border-radius below to adjust just this item's rounding. */
+.mobile-video-frame {
+  /* Same footprint as the three image items (width: 100% of the
+     column, same height clamp) so the row stays visually aligned —
+     all the actual sizing of the video happens inside this box, not
+     by shrinking the box itself. */
+  width: 100%;
+  height: clamp(220px, 32vw, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-video-frame video {
+  /* width/height: auto (not 100%) + max-width/max-height lets the
+     video keep its real, native aspect ratio and just scale DOWN to
+     fit — nothing gets cropped or stretched, the whole phone frame
+     stays intact. The 92% is the "slightly smaller" margin — raise it
+     toward 100% to make the video bigger, lower it to shrink it. */
+  width: auto;
+  height: auto;
+  max-width: 92%;
+  max-height: 98%;
+  display: block;
+  border-radius: 28px;
+}
+
+/* Add this class, alongside its usual class(es), to round the corners
+   of one specific item — without affecting every other element that
+   shares the same base class. No overflow:hidden here — modern
+   browsers clip <video>/<img> content to border-radius on their own,
+   and that property is a likely cause if the video disappeared after
+   this was added. */
+.rounded-corners {
+  border-radius: 26px;
+}
+
+/* Same idea as .rounded-corners — add alongside existing classes to
+   put a thin border on just that one element. */
+.stroke {
+  border: 1px solid var(--ink);
+}
+
+/* One product's label spread (the flat, unfolded label artwork) next
+   to its bottle photo — wide item on the left, narrower one on the
+   right, same row. Repeat one of these per product. Unlike
+   .project-visual-row (4 equal columns), these two columns are
+   deliberately unequal — change the 1.8fr/1fr ratio to adjust how
+   much wider the label artwork is than the bottle photo. */
+.label-display-row {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* The label (first item) alone sets the row's height — no fixed
+   height, no object-fit, so it renders at its own real proportions
+   scaled to the column's width. align-items: start above (instead of
+   stretch) is what stops it from being pulled taller than that. */
+.label-display-row .project-visual:first-child {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* The bottle photo must NOT contribute its own height to the row, or
+   a tall photo makes the whole row tall (which is what stretched the
+   label). height: 0 makes it count as nothing when the row is sized;
+   min-height: 100% then grows it to fill the row once the label has
+   set that height. object-fit: cover crops the top and bottom of the
+   photo to fit that box (object-position keeps the crop centered —
+   change "center" to e.g. "center 30%" to shift which part stays). */
+.label-display-row .project-visual:last-child {
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  align-self: stretch;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .label-display-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Extra breathing room between the opening video and the first row of
+   labels right under it (on top of the normal gap between gallery
+   items). Only applies when a label row directly follows a video, so
+   nothing else is affected. Raise the number for more space. */
+video.project-visual + .label-display-row {
+  margin-top: 0;
+}
+
+/* Small caption under a group of images. Plain text, styled exactly
+   like the description text (same size, weight and line height) —
+   put one after the last image of a group inside .project-visuals.
+   The negative top margin pulls it up closer to the images than the
+   usual gap between gallery items; remove it for normal spacing. */
+.project-caption {
+  margin: calc(-1 * var(--gallery-gap) + 0.35rem) 0 0;
+  text-align: left;
+}
+
+.project-caption-title,
+.project-caption-text {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.3;
+  border: none;
+  color: #8a8a85;
+}
+
+/* One gap between every gallery element. Change it here only. */
+:root {
+  --gallery-gap: 7rem;
+}
+
+.project-visuals {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gallery-gap);
+  padding-top: 1rem;
+  padding-bottom: 3.5rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-visuals::-webkit-scrollbar {
+  display: none;
+}
+
+.project-visual {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Two items side by side, left-aligned, each at half width — for
+   wherever you want a pair of smaller images next to each other
+   instead of one full-width stacked item. Wrap two .project-visual
+   elements in a div with this class; each one just needs its usual
+   classes (.rounded-corners/.stroke/etc.) same as any other item. */
+.project-visual-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .project-visual-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* If a video is portrait/vertical, width: 100% alone can make it
+   render extremely tall, eating up most of the scrollable area
+   before anything else becomes reachable. Capping its height keeps
+   it (and everything after it) properly reachable by scroll — the
+   browser still preserves its aspect ratio within that cap. */
+video.project-visual {
+  max-height: 70vh;
+}
+
+/* Stand-in for a real image/video in the gallery — delete this class
+   (and the inline aspect-ratio) once you swap each block for a real
+   <img> or <video>, see the comment above .project-visuals.
+
+   Deliberately TWO separate rules, not one shared selector: both used
+   to set width, with identical specificity, and which one "won" came
+   down to source order — that was the actual bug last time. Keeping
+   them apart means there's nothing left to conflict. */
+.project-visual.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+  font-size: 0.78rem;
+  text-align: center;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(20, 19, 15, 0.35) 0,
+    rgba(20, 19, 15, 0.35) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+.project-visual-row-item.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 1rem;
+  font-size: 0.78rem;
+  text-align: center;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(20, 19, 15, 0.35) 0,
+    rgba(20, 19, 15, 0.35) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+@media (max-width: 700px) {
+  .project-detail {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-info {
+    flex: 0 0 auto;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .project-visuals {
+    flex: 1 1 auto;
+  }
+
+  .project-visual-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+}
+
+.project-visuals .project-caption,
+.project-visuals .project-caption p {
+  font-size: 0.8rem;
+}
+
+/* Tiles with a hover title: the name under the thumbnail is hidden
+   (kept for screen readers) because the title shows on hover. */
+.project-item.has-hover-title .project-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Tilt-on-hover for still images (driven by script.js). The short
+   transition smooths the cursor following and the settle-back. */
+.tilt-image {
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+/* The gallery scrolls, so it clips anything that sticks out of it —
+   including the outline of a tilted image. A little side padding gives
+   the tilt room; the equal negative margin keeps the images lined up
+   exactly where they were. */
+.project-visuals {
+  padding-left: 1.8rem;
+  padding-right: 1.8rem;
+  margin-left: -1.8rem;
+  margin-right: -1.8rem;
+}
+
+/* Magazine cover placeholders: front and back side by side, both at
+   the real cover proportions (1460 x 1880). Replace each placeholder
+   <div> with a real <img class="project-visual rounded-corners stroke">
+   once the cover artwork exists — the pair wrapper keeps the same two
+   equal columns. */
+.magazine-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.cover-placeholder {
+  aspect-ratio: 1460 / 1880;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-size: 0.78rem;
+  text-align: center;
+  border: 1px solid var(--ink);
+  border-radius: 26px;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(20, 19, 15, 0.35) 0,
+    rgba(20, 19, 15, 0.35) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+@media (max-width: 700px) {
+  .magazine-pair {
+    gap: 0.8rem;
+  }
+}
+/* ===== No screen frame (individual project pages) =====
+   The monitor drawing is hidden, but the content keeps its old
+   position and size: same margins around the edges as before, so the
+   visuals on the right stay the same size. Only the bottom edge is
+   closer to the window now that there is no monitor base. */
+body.projects-page {
+  background: var(--paper);
+}
+
+.screen-frame {
+  display: none;
+}
+
+.screen-content {
+  left: 5rem;                  /* same distance from the left and right edge */
+  right: 5rem;
+  bottom: 3%;
+  padding: 1.4% 0;
+}
+
+@media (max-width: 700px) {
+  .screen-content {
+    left: 5vw;
+    right: 5vw;
+  }
+}
+
+/* Size of the visuals column, independent of the edge distances above.
+   The visuals stay this wide and sit against the right edge; whatever
+   room is left between the description and the visuals is just empty
+   space. Make it bigger for larger visuals, smaller for smaller ones. */
+:root {
+  --visuals-w: 59vw;
+}
+
+@media (min-width: 701px) {
+  .project-visuals {
+    /* + 3.6rem = the side padding that keeps tilted images from being clipped */
+    flex: 0 1 calc(var(--visuals-w) + 3.6rem);   /* may shrink on narrow windows */
+    margin-left: auto;
+  }
+}
+/* ===== Gallery scrolls all the way to the top (and bottom) of the window =====
+   The scrolling gallery used to stop at the top of the content area, so
+   visuals were cut off in the middle of the page. Now its box reaches
+   beyond the window; the extra padding on the inside puts the first
+   visual back exactly level with the description when the page opens. */
+:root {
+  --gallery-reach: 240px;      /* how far the scroll area extends past the content area */
+}
+
+.screen-content {
+  overflow: visible;
+}
+
+@media (min-width: 701px) {
+  .project-visuals {
+    margin-top: calc(-1 * var(--gallery-reach));
+    margin-bottom: calc(-1 * var(--gallery-reach));
+    padding-top: var(--gallery-reach);          /* first visual starts level with the description */
+    padding-bottom: calc(var(--gallery-reach) + 3.5rem);
+  }
+}
+
+/* Smaller pair, for business cards */
+.magazine-pair.card-pair {
+  width: 75%;        /* smaller number = smaller cards */
+  max-width: 100%;
+  margin-right: auto; /* keeps it on the left; use "margin-inline: auto" to center it */
+}
+
+/* Project 2: label rows sit close together */
+.label-display-row + .label-display-row {
+  margin-top: calc(-1 * var(--gallery-gap) + 1rem);
+}
+
+/* CV page: content fades in smoothly from top to bottom */
+@keyframes cv-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* top: name, role, contact line */
+.cv-page .cv-header > * {
+  animation: cv-in 0.9s ease both;
+}
+.cv-page .cv-header > :nth-child(1) { animation-delay: 0.10s; }
+.cv-page .cv-header > :nth-child(2) { animation-delay: 0.25s; }
+.cv-page .cv-header > :nth-child(3) { animation-delay: 0.40s; }
+
+/* each section appears a little after the one above it */
+.cv-page .cv-section:nth-of-type(1) { --d: 0.55s; }
+.cv-page .cv-section:nth-of-type(2) { --d: 0.80s; }
+.cv-page .cv-section:nth-of-type(3) { --d: 1.25s; }
+.cv-page .cv-section:nth-of-type(4) { --d: 1.45s; }
+.cv-page .cv-section:nth-of-type(5) { --d: 1.65s; }
+.cv-page .cv-section:nth-of-type(6) { --d: 1.85s; }
+
+.cv-page .cv-section > h2,
+.cv-page .cv-section > p,
+.cv-page .cv-section > .cv-entry {
+  animation: cv-in 0.9s ease both;
+  animation-delay: var(--d, 0s);
+}
+.cv-page .cv-section > p { animation-delay: calc(var(--d, 0s) + 0.12s); }
+
+/* entries inside a section follow one after another */
+.cv-page .cv-section > .cv-entry:nth-of-type(1) { animation-delay: calc(var(--d, 0s) + 0.12s); }
+.cv-page .cv-section > .cv-entry:nth-of-type(2) { animation-delay: calc(var(--d, 0s) + 0.27s); }
+.cv-page .cv-section > .cv-entry:nth-of-type(3) { animation-delay: calc(var(--d, 0s) + 0.42s); }
+.cv-page .cv-section > .cv-entry:nth-of-type(4) { animation-delay: calc(var(--d, 0s) + 0.57s); }
+.cv-page .cv-section > .cv-entry:nth-of-type(5) { animation-delay: calc(var(--d, 0s) + 0.72s); }
+.cv-page .cv-section > .cv-entry:nth-of-type(6) { animation-delay: calc(var(--d, 0s) + 0.87s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-page .cv-header > *,
+  .cv-page .cv-section > * { animation: none; }
+}
+
+
+/* Three phone GIFs side by side, uncropped */
+.project-visual-row.three-phones {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.project-visual-row.three-phones .project-visual-row-item {
+  height: auto;          /* each GIF keeps its own proportions */
+  object-fit: contain;
+}
+
+/* Video with white margins baked in: zoom in and trim them so the
+   content lines up with the pictures below */
+.video-bleed {
+  --zoom: 1.06;      /* bigger = content grows and more white is trimmed */
+  overflow: hidden;
+  flex-shrink: 0;    /* add this line: stops the box collapsing to nothing */
+}
+.video-bleed > .project-visual {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  transform: scale(var(--zoom));
+}
+
+
+/* ===== CV page: same layout as the project pages =====
+   Paste at the very END of style.css (after the old CV rules and the
+   fade-in block). Left: name + contact stay in place. Right: the CV,
+   one row per section (label left, content right), dates in a thin
+   column of their own. Uses the same --visuals-w as the project pages,
+   so the right column lines up with them. */
+
+/* ----- left column ----- */
+body.cv-page .cv-side {
+  margin-bottom: 2rem;            /* phone: space before the first section */
+}
+
+body.cv-page .cv-side .back-link {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.6rem;
+}
+
+body.cv-page .cv-header {
+  margin: 0;
+}
+
+body.cv-page .cv-name {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.7rem);   /* same as a project title */
+}
+
+body.cv-page .cv-role {
+  margin: 0 0 1.4rem;
+  font-size: 0.8rem;
+  line-height: 1.15;
+}
+
+body.cv-page .cv-contact {
+  font-size: 0.8rem;
+  line-height: 1.15;
+}
+
+body.cv-page .cv-contact a,
+body.cv-page .cv-contact > span:not([aria-hidden]) {
+  display: block;                 /* one line each */
+}
+
+body.cv-page .cv-contact span[aria-hidden] {
+  display: none;                  /* the "·" separators aren't needed when stacked */
+}
+
+/* ----- right column ----- */
+body.cv-page .cv-main {
+  max-width: none;
+  margin: 0;
+}
+
+body.cv-page .cv-section {
+  position: relative;
+  margin: 0;
+  padding: 0.9rem 0 2.4rem;
+}
+
+/* The line above each section is drawn (and animated) separately, so it
+   appears together with the text instead of being there from the start. */
+body.cv-page .cv-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left center;
+  animation: cv-line 0.9s ease both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes cv-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-page .cv-section::before { animation: none; }
+}
+
+body.cv-page .cv-section h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+body.cv-page .cv-section p {
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+body.cv-page .cv-entry {
+  margin: 0 0 1.8rem;
+}
+
+body.cv-page .cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+body.cv-page .cv-entry-head h3 {
+  font-size: 0.88rem;
+}
+
+body.cv-page .cv-dates {
+  color: #8a8a85;                 /* same grey as the project captions */
+}
+
+body.cv-page .cv-entry ul {
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+/* ----- desktop only ----- */
+@media (min-width: 701px) {
+  body.cv-page {
+    padding: 0;
+  }
+
+  body.cv-page .cv-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.4rem;
+    padding: 7vh 5rem 6rem;       /* same edge distance as the project pages */
+  }
+
+  body.cv-page .cv-side {
+    flex: 0 0 32%;
+    max-width: 360px;
+    position: sticky;             /* stays in place while the CV scrolls */
+    top: 7vh;
+    margin-bottom: 0;
+  }
+
+  body.cv-page .cv-main {
+    flex: 0 1 var(--visuals-w);   /* same width as the project visuals */
+    margin-left: auto;
+    min-width: 0;
+  }
+
+  /* each section: label | content */
+  body.cv-page .cv-section {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;   /* label column width */
+    column-gap: 1.5rem;
+  }
+
+  body.cv-page .cv-section > h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body.cv-page .cv-section > :not(h2) {
+    grid-column: 2;
+  }
+
+  /* each job: dates | title, company, bullets */
+  body.cv-page .cv-entry {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;   /* dates column width */
+    column-gap: 1.2rem;
+  }
+
+  body.cv-page .cv-entry-head {
+    display: contents;
+  }
+
+  body.cv-page .cv-entry-head h3 { grid-column: 2; grid-row: 1; }
+  body.cv-page .cv-dates         { grid-column: 1; grid-row: 1; }
+  body.cv-page .cv-subline       { grid-column: 2; grid-row: 2; }
+  body.cv-page .cv-entry ul      { grid-column: 2; grid-row: 3; }
+}
+
+
+/* ===== Collection page: several small projects on one page =====
+   Each project is a <section class="collection-item"> with its own
+   description (left) and visuals (right). The description sticks to the
+   left side while that project's visuals scroll by, then scrolls away
+   with its project, and the next description takes its place. Paste at
+   the very END of style.css. */
+
+:root {
+  --collection-gap: 9rem;   /* empty space between two projects */
+}
+
+/* The whole page scrolls as one piece (not just the visuals). */
+.project-detail.collection {
+  display: block;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-detail.collection::-webkit-scrollbar {
+  display: none;
+}
+
+.collection-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.4rem;
+}
+
+.collection-item + .collection-item {
+  margin-top: var(--collection-gap);
+}
+
+/* The visuals just flow in the page now: no scroll box of their own. */
+.collection .project-visuals {
+  flex: 0 1 var(--visuals-w);
+  margin: 0 0 0 auto;
+  padding: 0;
+  overflow: visible;
+  min-height: 0;
+}
+
+@media (min-width: 701px) {
+  /* Same trick as the single project pages: the scroll area reaches to the
+     edges of the window so visuals aren't cut off in the middle of the page. */
+  .project-detail.collection {
+    margin-top: calc(-1 * var(--gallery-reach));
+    margin-bottom: calc(-1 * var(--gallery-reach));
+    padding-top: var(--gallery-reach);
+    padding-bottom: calc(var(--gallery-reach) + 3.5rem);
+  }
+
+  /* The description stays on the left while its project is on screen. */
+  .collection .project-info {
+    position: sticky;
+    top: 0;     /* 0 = level with where the description starts on a normal project page */
+    overflow: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  .collection-item {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .collection-item + .collection-item {
+    margin-top: 4rem;
+  }
+  .collection .project-visuals {
+    margin: 0;
+    flex: none;
+  }
+}
+
+/* ===== Collection page: several small projects on one page =====
+   Each project is a <section class="collection-item"> with its own
+   description (left) and visuals (right). The description sticks to the
+   left side while that project's visuals scroll by, then scrolls away
+   with its project, and the next description takes its place. Paste at
+   the very END of style.css. */
+
+:root {
+  --collection-gap: 9rem;   /* empty space between two projects */
+}
+
+/* The whole page scrolls as one piece (not just the visuals). */
+.project-detail.collection {
+  display: block;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-detail.collection::-webkit-scrollbar {
+  display: none;
+}
+
+.collection-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.4rem;
+}
+
+.collection-item + .collection-item {
+  margin-top: var(--collection-gap);
+}
+
+/* The visuals just flow in the page now: no scroll box of their own. */
+.collection .project-visuals {
+  flex: 0 1 var(--visuals-w);
+  margin: 0 0 0 auto;
+  padding: 0;
+  overflow: visible;
+  min-height: 0;
+}
+
+@media (min-width: 701px) {
+  /* Same trick as the single project pages: the scroll area reaches to the
+     edges of the window so visuals aren't cut off in the middle of the page. */
+  .project-detail.collection {
+    margin-top: calc(-1 * var(--gallery-reach));
+    margin-bottom: calc(-1 * var(--gallery-reach));
+    padding-top: var(--gallery-reach);
+    padding-bottom: calc(var(--gallery-reach) + 3.5rem);
+  }
+
+  /* The description stays on the left while its project is on screen. */
+  .collection .project-info {
+    position: sticky;
+    top: 0;     /* 0 = level with where the description starts on a normal project page */
+    overflow: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  .collection-item {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .collection-item + .collection-item {
+    margin-top: 4rem;
+  }
+  .collection .project-visuals {
+    margin: 0;
+    flex: none;
+  }
+}
+
+/* Safety: a .project-visuals accidentally placed inside another one
+   behaves like a normal block instead of getting its own width/height. */
+.collection .project-visuals > .project-visuals {
+  flex: none;
+  margin: 0;
+}
+
+/* The scrolling area reaches up behind the "← Back" link and would
+   swallow its clicks; this keeps the link on top. */
+body.projects-page .back-link {
+  position: relative;
+  z-index: 10;
+}
+
+/* Two picture pairs directly under each other sit close together */
+.magazine-pair + .magazine-pair {
+  margin-top: calc(-1 * var(--gallery-gap) + 1rem);
+}
+
+@media (min-width: 701px) {
+  .collection-item:last-child {
+    min-height: 100%;
+  }
+}
+
+/* Last project: its visual never scrolls higher than its description. */
+@media (min-width: 701px) {
+  .collection-item:last-child .project-visuals > .project-visual {
+    max-height: calc(100vh - 14rem);   /* fits the visible area; raise/lower to taste */
+    width: auto;
+    max-width: 100%;
+    align-self: flex-start;            /* keeps the picture's real proportions */
+  }
+}
+
+/* ===== CV: skills & tools, one per line, grouped ===== */
+body.cv-page .cv-skills {
+  animation: cv-in 0.9s ease both;
+  animation-delay: calc(var(--d, 0s) + 0.12s);
+}
+
+body.cv-page .cv-skill-group {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;     /* same label column as the dates */
+  column-gap: 1.2rem;
+  margin: 0 0 1.2rem;
+}
+
+body.cv-page .cv-skill-group:last-child {
+  margin-bottom: 0;
+}
+
+body.cv-page .cv-skill-group h3 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #8a8a85;                        /* same grey as the dates */
+}
+
+body.cv-page .cv-skill-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  body.cv-page .cv-skill-group {
+    grid-template-columns: 1fr;
+    row-gap: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-page .cv-skills { animation: none; }
+}
+
+/* ===== Phones: the whole project page scrolls together =====
+   On a phone nothing is pinned: the "← Back" link, the description and the
+   visuals all scroll away upwards as one piece (only the strip at the top
+   stays). Replaces the earlier phone block: delete that one, paste this at
+   the very END of style.css. */
+@media (max-width: 700px) {
+  .screen-content:has(.project-detail) {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* the scroll area reaches up to the top edge of the screen (same idea as on
+     desktop), so things scroll away off the screen instead of being cut off
+     part-way down the page; the padding keeps everything where it was */
+  .screen-content:has(.project-detail) {
+    margin-top: -100vh;
+    padding-top: calc(100vh + 1.4%);
+  }
+
+  .screen-content:has(.project-detail)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .screen-content:has(.project-detail) > .back-link {
+    flex: 0 0 auto;
+  }
+
+  .screen-content > .project-detail,
+  .screen-content > .project-detail.collection {
+    flex: 0 0 auto;
+    overflow: visible;
+    min-height: auto;
+  }
+
+  .project-detail:not(.collection) > .project-info {
+    flex: 0 0 auto;
+  }
+
+  .project-detail:not(.collection) > .project-visuals {
+    flex: 0 0 auto;
+    overflow: visible;
+    padding-top: 0;
+    padding-bottom: 3.5rem;
+  }
+
+  /* space between the pictures and videos on a phone (desktop keeps its own,
+     bigger value: 7rem). Smaller number = closer together. */
+  :root,
+  .project-visuals {
+    --gallery-gap: 2.2rem;
+  }
+
+  /* label + bottle photo stay side by side on a phone, like on desktop.
+     (The old phone rule stacked them in one column, which collapsed the
+     bottle photo to nothing.) */
+  .label-display-row {
+    grid-template-columns: 1.8fr 1fr;
+    gap: 0.7rem;
+  }
+
+  /* the row of phone mockups (video + stills): two per row, each one shown
+     whole at its own proportions, so no phone frame is cropped or blown up.
+     On desktop they stay in one row, cropped to the same height. */
+  .project-visual-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    align-items: start;
+  }
+
+  .project-visual-row-item {
+    height: auto;
+    object-fit: contain;
+  }
+
+   .mobile-video-frame {
+    height: auto;
+    display: block;
+    align-self: center;          /* a smaller video stays level with its neighbours */
+    --phone-video-size: 91%;     /* <- the size of the video mockup: 100% = as wide as the stills, smaller = smaller */
+  }
+
+  .mobile-video-frame video {
+    width: var(--phone-video-size);
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+    margin: 0 auto;
+  }
+}
+
+
+/* Photographer project: the two screenshots sit closer to the video + caption */
+.project-caption + .project-visual-pair {
+  --pair-gap: 2.5rem;                                   /* space between the caption and the screenshots: smaller = closer */
+  margin-top: calc(-1 * var(--gallery-gap) + var(--pair-gap));
+}
+
+/* Only the video with class "poster-left": the picture sits on the left edge of the visuals */
+.project-visuals video.project-visual.poster-left {
+  object-fit: contain;
+  object-position: left top;
+}
+
+
+/* Banner sits right under the picture + video row, same closeness as two stacked pairs */
+.magazine-pair + .project-visual.banner-close {
+  margin-top: calc(-1 * var(--gallery-gap) + 1rem);   /* 1rem = same gap as between two pairs */
+}
+
+/* Phones: the two main posters stack on top of each other (desktop stays side by side) */
+@media (max-width: 700px) {
+  .magazine-pair.poster-pair {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+}
+
+
+/* Social set: a bit larger than the column, desktop only */
+@media (min-width: 701px) {
+  .project-visuals img.project-visual.socials-big {
+    --grow: 5.1rem;                       /* how much it grows on each side; 1.8rem is the maximum before the gallery clips it */
+    width: calc(100% + 2 * var(--grow));
+    max-width: none;
+    margin-left: calc(-1 * var(--grow));
+  }
+}
+

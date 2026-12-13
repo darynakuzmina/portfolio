@@ -1,0 +1,116 @@
+/* Rotating project ring styles. */
+
+.ring-hero {
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 0 13vh;   /* more bottom padding = carousel sits higher */
+  min-height: 60vh;
+  overflow: hidden;
+}
+
+.ring-stage {
+  --card-h: clamp(180px, 34vh, 380px);   /* every card has this height; width follows the picture */
+  width: 100%;
+  height: calc(var(--card-h) * 2.3);
+  perspective: 1500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: inherit;               /* keep the pixel arrow, never the hand */
+  touch-action: pan-y;           /* vertical page scroll still works on touch */
+  user-select: none;
+}
+
+.ring-stage.is-dragging {
+  cursor: inherit;
+}
+
+.ring-tilt {
+  /* The view angle is set by carousel.js (SETTINGS.tiltStart) and changes
+     when you drag up or down. */
+  position: relative;
+  width: 0;
+  height: var(--card-h);
+  transform-style: preserve-3d;
+}
+
+.ring {
+  position: relative;
+  width: 0;
+  height: var(--card-h);
+  transform-style: preserve-3d;
+}
+
+.ring-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;                   /* width and position are set by carousel.js */
+  display: block;
+  transform-style: preserve-3d;   /* lets the face below pop toward the viewer */
+  -webkit-user-drag: none;
+}
+
+/* The picture itself. Both sides of the ring are visible (the far side
+   is seen from behind), like the reference. */
+.ring-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.ring-face img,
+.ring-face video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Hovered card: comes slightly forward and grows a little. */
+.ring-card:hover .ring-face,
+.ring-card:focus-visible .ring-face {
+  transform: translateZ(40px) scale(1.08);
+}
+
+.ring-card:focus-visible {
+  outline: none;
+}
+
+.ring-card:focus-visible .ring-face {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.ring-caption {
+  margin: -9vh 0 0;     /* pulls the title up, closer to the cards (more negative = higher) */
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  min-height: 1.4em;
+  font-size: 0.85rem;     /* same as the other small text */
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .ring-stage {
+    --card-h: 38vw;
+  }
+}
+
+/* ===== Slower, softer entrance: header, then the carousel, then the footer ===== */
+.reveal {
+  transform: translateY(14px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.header.reveal { transition-delay: 0s; }
+.hero.reveal { transition-delay: 0.2s; }
+.footer.reveal { transition-delay: 0.45s; }
