@@ -369,3 +369,35 @@ document.addEventListener('DOMContentLoaded', () => {
     drawing.style.transform = '';
   });
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Project pages on phones: only the videos on screen play ----
+     Many videos playing at once is what makes a phone stutter and freeze.
+     Here a video plays only while it is (nearly) on screen and is paused
+     when it scrolls away. Also: if Safari blocks autoplay (Low Power Mode),
+     the videos on screen are started on the next touch, and Safari's big
+     play button is hidden. Desktop is not affected. */
+  const hideButton = document.createElement('style');
+  hideButton.textContent =
+    'video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}' +
+    'video::-webkit-media-controls{display:none!important}';
+  document.head.appendChild(hideButton);
+
+  if (!window.matchMedia('(hover: none)').matches) return;     // phones and tablets only
+  const videos = Array.from(document.querySelectorAll('.project-visuals video'));
+  if (!videos.length) return;
+
+  const inView = new Set();
+  const tryPlay = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) { inView.add(target); tryPlay(target); }
+      else { inView.delete(target); target.pause(); }
+    });
+  }, { rootMargin: '150px 0px' });
+  videos.forEach((v) => io.observe(v));
+
+  // a touch counts as the "user gesture" Safari wants before it starts a video
+  window.addEventListener('touchend', () => inView.forEach(tryPlay), { passive: true });
+});

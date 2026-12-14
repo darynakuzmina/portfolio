@@ -136,10 +136,16 @@ document.addEventListener('DOMContentLoaded', () => {
   let revealed = false;
   stage.style.opacity = '0';
   stage.style.transition = 'opacity 0.7s ease';
+  /* Safari (Low Power Mode) can refuse to autoplay: ask the videos to play once the ring
+     is shown, and again on every touch, which counts as the permission Safari wants. */
+  function playVideos() {
+    ring.querySelectorAll('video').forEach((v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  }
+  window.addEventListener('touchend', playVideos, { passive: true });
   function reveal() {
     if (revealed) return;
     revealed = true;
-    requestAnimationFrame(() => { layout(); stage.style.opacity = '1'; });
+    requestAnimationFrame(() => { layout(); stage.style.opacity = '1'; playVideos(); });
   }
   function markReady(card) {
     if (card.done) return;
@@ -233,7 +239,10 @@ document.addEventListener('DOMContentLoaded', () => {
     '}' +
     '.ring-hero.is-vertical{padding:0.3rem 0 0;min-height:0;overflow:visible}' +
     '.ring-hero.is-vertical .ring-caption{display:none}' +
-    '.ring-stage.is-vertical{flex-shrink:0;touch-action:none}';
+    '.ring-stage.is-vertical{flex-shrink:0;touch-action:none}' +
+    /* Safari: no big play button on the videos */
+    'video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}' +
+    'video::-webkit-media-controls{display:none!important}';
   document.head.appendChild(vstyle);
   /* the "Hi, I'm Lola..." line is gone for good */
   const welcomeLine = document.querySelector('.footer-welcome');

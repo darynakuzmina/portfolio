@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
       will-change: transform;
       pointer-events: auto;         /* the whole row (gaps included) counts as hovering */
       /* muted at rest: ONE grey, faded layer for the whole strip (cheap) */
-      filter: grayscale(${S.restGray}); opacity: ${S.restOpacity};
+      filter: ${canHover ? `grayscale(${S.restGray})` : 'none'}; opacity: ${S.restOpacity};
     }
     .project-strip-set { display: flex; gap: ${S.gapPx}px; padding-right: ${S.gapPx}px; }
     .project-strip-item {
@@ -125,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .project-strip-item img, .project-strip-item video {
       display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
     }
+    ${canHover ? '' : `.project-strip-item img { filter: grayscale(${S.restGray}); }`}
     .project-strip-item.is-current { opacity: ${Math.min(1, S.dimCurrent / S.restOpacity)}; pointer-events: none; }
     /* the hovered picture, drawn in full colour on top of the muted strip */
     .project-strip-pop {
@@ -237,7 +238,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.href.split('?')[0] === here) {      // the part after "?" doesn't count: on the collection page all its projects are "current"
            a.classList.add('is-current'); a.setAttribute('aria-current', 'page'); }
         let el;
-        if (m.video) {
+        if (m.video && !canHover) {
+          // phones: no video players in the strip at all, just a small still picture of the video
+          el = document.createElement('img');
+          el.src = m.video.replace(/-card\.mp4$/, '-poster.jpg'); el.alt = ''; el.draggable = false;
+          const fit = () => { if (el.naturalWidth) a.style.aspectRatio = `${el.naturalWidth} / ${el.naturalHeight}`; };
+          el.addEventListener('load', fit);
+          if (el.complete) fit();
+        } else if (m.video) {
           // Videos sit still on their first frame (dozens of videos playing at
           // once is what made the strip lag); the hovered one plays in colour.
           el = document.createElement('video');
