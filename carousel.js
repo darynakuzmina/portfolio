@@ -131,6 +131,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* Inside the preview behind a project page (pull-home.js) this homepage stays asleep:
+     no video playing and no spinning, until the preview is actually shown. */
+  const inPreview = (() => { try { return window.parent !== window; } catch (e) { return true; } })();
+  let active = !inPreview;
+
   /* ---- loading gate: the ring appears once, fully built, when every card has loaded ---- */
   let pending = queue.length;
   let revealed = false;
@@ -139,8 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Safari (Low Power Mode) can refuse to autoplay: ask the videos to play once the ring
      is shown, and again on every touch, which counts as the permission Safari wants. */
   function playVideos() {
+    if (!active) return;
     ring.querySelectorAll('video').forEach((v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
   }
+  function pauseVideos() { ring.querySelectorAll('video').forEach((v) => v.pause()); }
   window.addEventListener('touchend', playVideos, { passive: true });
   function reveal() {
     if (revealed) return;
@@ -168,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let mediaEl;
     if (media.video) {
       mediaEl = document.createElement('video');
-      mediaEl.autoplay = true; mediaEl.muted = true; mediaEl.loop = true;
+      mediaEl.autoplay = !inPreview; mediaEl.muted = true; mediaEl.loop = true;
       mediaEl.playsInline = true;
       mediaEl.preload = 'auto';
       mediaEl.setAttribute('muted', '');
@@ -436,7 +443,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Lets pull-home.js read the ring's angle from the preview of this page,
      and hands the same angle to the real page when you arrive from a project. */
-  window.__ring = { get angle() { return current; }, get tilt() { return tiltCur; } };
+  window.__ring = {
+    get angle() { return current; },
+    get tilt() { return tiltCur; },
+    setActive(on) { active = !!on; if (active) playVideos(); else pauseVideos(); },
+  };
   try {
     const saved = JSON.parse(sessionStorage.getItem('ringState') || 'null');
     sessionStorage.removeItem('ringState');
@@ -552,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function frame(now) {
-    if (leaving) { requestAnimationFrame(frame); return; }   // freeze while the cards fly away
+    if (leaving || !active) { requestAnimationFrame(frame); return; }   // freeze while the cards fly away (and while this is a hidden preview)
     if (tiltReset) { tiltReset = false; if (!restoredTilt) tiltCur = tiltTarget = tiltBase(); restoredTilt = false; }
     if (pointerIn && !dragging) updateHover();   // cards drift under a resting cursor
     if (!dragging && !hovering && !reduce && SETTINGS.idleSpin &&

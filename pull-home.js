@@ -23,6 +23,8 @@
     startOpacity: 0.25,  // how faded the homepage is when the pull begins
     parallaxVh: 6,       // the homepage starts this much lower and rises into place
     preloadScreens: 2,   // start loading the homepage preview this many screens before the end
+    phonePreloadScreens: 1, // phones: only start loading it this close to the end (it is heavy)
+    minScrolledPx: 40,   // phones: the pull only works after you have really scrolled this far
   };
 
   const detail = document.querySelector('.project-detail');
@@ -50,7 +52,13 @@
     }
     return null;
   }
-  const getScroller = () => pullScroller || findScroller();
+  let scrollerCache = null, scrollerCacheAt = -1e9;
+  const getScroller = () => {
+    if (pullScroller) return pullScroller;
+    const now = performance.now();
+    if (now - scrollerCacheAt > 400) { scrollerCache = findScroller(); scrollerCacheAt = now; }
+    return scrollerCache;
+  };
 
   /* no rubber-banding or pull-to-refresh at the end of a project */
   const guard = document.createElement('style');
@@ -59,6 +67,7 @@
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
+  const isTouch = window.matchMedia('(hover: none)').matches;   // phones and tablets
 
   let frame = null;        // the preview iframe (made lazily)
   let frameReady = false;
@@ -73,7 +82,10 @@
      so a normal scroll or swipe can never start the pull by mistake. */
   const atEnd = () => {
     const sc = getScroller();
-    return !!sc && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2;
+    if (!sc) return false;
+    // phones: while the page is still loading (and so still short) or barely scrolled, it is never "the end"
+    if (isTouch && (document.readyState !== 'complete' || sc.scrollTop < SETTINGS.minScrolledPx)) return false;
+    return sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2;
   };
 
   /* ---- the preview of the homepage ---- */
@@ -86,20 +98,30 @@
     frame.style.cssText =
       'position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;z-index:1;' +
       'pointer-events:none;opacity:0;visibility:hidden;background:#fff;';
-    frame.addEventListener('load', () => { frameReady = true; });
+    frame.addEventListener('load', () => { frameReady = true; });   // the preview stays asleep (no video playing) until it is shown
     document.body.appendChild(frame);
   }
 
   function nearEnd() {
     const sc = getScroller();
-    return !!sc && sc.scrollHeight - sc.scrollTop - sc.clientHeight <
-      SETTINGS.preloadScreens * window.innerHeight;
+    if (!sc) return false;
+    if (isTouch && sc.scrollTop < SETTINGS.minScrolledPx) return false;
+    const screens = isTouch ? SETTINGS.phonePreloadScreens : SETTINGS.preloadScreens;
+    return sc.scrollHeight - sc.scrollTop - sc.clientHeight < screens * window.innerHeight;
   }
   function maybePreload() { if (!frame && nearEnd()) makeFrame(); }
   allScrollers.forEach((el) => {
     if (el) el.addEventListener('scroll', maybePreload, { passive: true });
   });
-  window.addEventListener('load', () => setTimeout(maybePreload, 300));
+  if (!isTouch) window.addEventListener('load', () => setTimeout(maybePreload, 300));   // phones: only when you get near the end
+
+  /* the preview homepage only runs (videos, spinning) while it is actually shown */
+  let previewOn = false;
+  function setPreview(on) {
+    if (on === previewOn) return;
+    previewOn = on;
+    try { frame.contentWindow.__ring.setActive(on); } catch (err) { /* not ready / not readable */ }
+  }
 
   /* ---- drawing ---- */
   function prepareSheet() {
@@ -121,6 +143,7 @@
     if (strip) strip.style.transform = pull > 0 ? `translate3d(0,${-pull}px,0)` : '';
     if (frame) {
       const show = pull > 0 && frameReady;
+      setPreview(show);
       frame.style.visibility = show ? 'visible' : 'hidden';
       frame.style.opacity = String(SETTINGS.startOpacity + (1 - SETTINGS.startOpacity) * p);
       frame.style.transform = `translate3d(0,${(1 - p) * SETTINGS.parallaxVh}vh,0)`;
@@ -142,7 +165,7 @@
     sheet.style.transform = sheet.style.boxShadow = sheet.style.willChange = '';
     const strip = document.querySelector('.project-strip');
     if (strip) strip.style.transform = '';
-    if (frame) { frame.style.visibility = 'hidden'; }
+    if (frame) { frame.style.visibility = 'hidden'; setPreview(false); }
   }
 
   /* The preview becomes the real page: no navigation, nothing restarts. */
@@ -151,6 +174,7 @@
     try { doc = frameReady && frame.contentDocument; } catch (err) { doc = null; }
     if (!doc || !doc.head) { goHome(); return; }
     done = true;
+    setPreview(true);
     const base = doc.createElement('base');        // links inside open as normal pages
     base.target = '_top';
     doc.head.prepend(base);
@@ -218,9 +242,10 @@
     touchY = e.touches[0].clientY;
     touchPulling = goal > 0;                       // grabbing a sheet that is still settling
     if (touchPulling) freeze();
+    updateArmed();
   }, { passive: true });
 
-  window.addEventListener('touchmove', (e) => {
+  function onTouchMove(e) {
     if (leaving || done || e.touches.length !== 1) return;
     const y = e.touches[0].clientY;
     const dy = touchY - y;                         // positive = finger moving up
@@ -237,19 +262,52 @@
     if (goal === 0) { touchPulling = false; unfreeze(); }
     else if (goal === window.innerHeight) { leaving = true; }
     run();
-  }, { passive: false });
+  }
+
+  /* A touchmove listener that is allowed to stop scrolling (passive: false) makes a phone
+     wait for this script on every touch movement, which is what made scrolling stutter.
+     So on phones it is only attached while the page is near its end (or a pull is going on);
+     the rest of the time scrolling is entirely the browser's own, smooth and untouched. */
+  let armed = false;
+  function setArmed(on) {
+    if (on === armed) return;
+    armed = on;
+    if (on) window.addEventListener('touchmove', onTouchMove, { passive: false });
+    else window.removeEventListener('touchmove', onTouchMove);
+  }
+  function updateArmed() {
+    if (!isTouch) { setArmed(true); return; }
+    const sc = getScroller();
+    const near = !!sc && sc.scrollTop >= SETTINGS.minScrolledPx &&
+      sc.scrollHeight - sc.scrollTop - sc.clientHeight < window.innerHeight * 0.6;
+    setArmed(near || goal > 0 || touchPulling);
+  }
+  allScrollers.forEach((el) => el.addEventListener('scroll', updateArmed, { passive: true }));
+  updateArmed();
 
   function touchDone() {
     if (!touchPulling) return;
     touchPulling = false;          // the sheet simply stays where the finger left it
+    updateArmed();
   }
   window.addEventListener('touchend', touchDone, { passive: true });
   window.addEventListener('touchcancel', touchDone, { passive: true });
 
-  /* back from the homepage with the Back button: put the sheet back */
-  window.addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    leaving = false; pull = goal = 0;
-    unfreeze(); cleanup(); draw();
-  });
+  /* Coming back to this page with Back / a swipe: put everything exactly as on a fresh visit
+     and throw the homepage preview away completely (it is rebuilt only if you pull again) */
+  function resetAll() {
+    if (frame) { frame.remove(); frame = null; frameReady = false; previewOn = false; }
+    leaving = false; done = false; pull = goal = 0; touchPulling = false;
+    unfreeze();
+    sheet.style.display = '';
+    ['.project-strip', '.back-link'].forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el) el.style.display = '';
+    });
+    document.documentElement.style.overflow = '';
+    cleanup();
+    updateArmed();
+  }
+  window.addEventListener('pagehide', () => { if (frame) { frame.remove(); frame = null; frameReady = false; previewOn = false; } });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) resetAll(); });
 })();
