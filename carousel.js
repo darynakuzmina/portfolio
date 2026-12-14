@@ -217,6 +217,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '.footer-fun{grid-column:3}' +
     '.bio br.m-br{display:none}' +
     '@media (max-width:700px){' +
+      /* the page is exactly the visible screen high and never scrolls: header, carousel and footer all fit */
+      'html,body{height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}' +
       '.bio br{display:none}.bio br.m-br{display:inline}.bio{max-width:none;margin-right:0}' +
       '.header{padding:1.1rem 5vw 0.6rem}' +
       /* the CV button moves to the bottom right, the power button and the welcome line are gone */
@@ -391,6 +393,8 @@ document.addEventListener('DOMContentLoaded', () => {
   layout = function () { _layout(); computeFit(); };
   layout();
   window.addEventListener('resize', layout);
+  window.addEventListener('load', () => layout());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout());
   // Coming back with the browser's Back button can restore the page from
   // memory: re-measure and clear the page-transition square.
   window.addEventListener('pageshow', (e) => {
@@ -593,7 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (vertical) {
       target += dy * SETTINGS.dragSpeed;                 // up / down: spin the drum
       tiltTarget = Math.min(tiltHi(), Math.max(tiltLo(),
-        tiltTarget - dx * SETTINGS.tiltDragSpeed));      // sideways: change the view angle
+        tiltTarget + dx * SETTINGS.tiltDragSpeed));      // sideways: the front of the drum follows your thumb
     } else {
       target += dx * SETTINGS.dragSpeed;                 // sideways: spin
       tiltTarget = Math.min(SETTINGS.tiltMax, Math.max(SETTINGS.tiltMin,

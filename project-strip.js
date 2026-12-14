@@ -13,68 +13,68 @@ const STRIP_PROJECTS = [
     title: 'Website for Kunsthaus Hamburg',
     href: 'project-01.html',
     cards: [
-      { video: 'politicsofloveloop.mov' },
-      { img: 'showcase.jpg' },
+      { video: 'cards/politicsofloveloop-card.mp4' },
+      { img: 'cards/showcase.jpg' },
     ],
   },
   {
     title: 'Branding for Motriè',
     href: 'project-02.html',
     cards: [
-      { video: 'motrieloop.mov' },
-      { img: 'citrus.jpg' },
+      { video: 'cards/motrieloop-card.mp4' },
+      { img: 'cards/citrus.jpg' },
     ],
   },
   {
     title: 'Identity for Art Exhibition',
     href: 'project-03.html',
     cards: [
-       { video: 'slime.mp4' },
+       { video: 'cards/slime-card.mp4' },
     ],
   },
   {
     title: 'Conceptual Website for an Exhibition "9 to 5"',
     href: 'project-04.html',
     cards: [
-      { video: '9to5loop.mov' },
-      { img: 'artists.jpg' },
+      { video: 'cards/9to5loop-card.mp4' },
+      { img: 'cards/artists.jpg' },
     ],
   },
   {
     title: 'Editorial Design for Being(s)',
     href: 'project-05.html',
     cards: [
-      { img: 'beings.jpg' },
-      { img: 'article.jpg' },
+      { img: 'cards/beings.jpg' },
+      { img: 'cards/article.jpg' },
     ],
   },
   {
     title: 'Brand Identity for a Clothing Brand',
     href: 'project-06.html',
     cards: [
-      { img: 'poster1.jpg' },
-      { video: 'reshotka.MOV' },
+      { img: 'cards/poster1.jpg' },
+      { video: 'cards/reshotka-card.mp4' },
     ],
   },
     {
     title: 'Your Digital Aura Extraction Machine',
     href: 'project-07.html',
     cards: [
-      { video: 'aura2.MOV' },
+      { video: 'cards/aura2-card.mp4' },
     ],
   },
   {
     title: 'Social media posts for Spilno',
     href: 'project-07.html?to=2',
     cards: [
-      { video: 'socials3.mp4' },
+      { video: 'cards/socials3-card.mp4' },
     ],
   },
   {
     title: 'Portfolio Website for a Photographer',
     href: 'project-07.html?to=4',
     cards: [
-      { video: 'portfolioloop.mov' },
+      { video: 'cards/portfolioloop-card.mp4' },
     ],
   },
 ];
@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const S = STRIP_SETTINGS;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const here = location.pathname.split('/').pop();
+  const canHover = window.matchMedia('(hover: hover)').matches;   // false on phones / tablets: no hover preview there
 
   /* ---- styles (injected, so no CSS file needs changing) ---- */
   const css = document.createElement('style');
@@ -162,10 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- the full-colour copy of the hovered picture ---- */
   const pop = document.createElement('div');
   pop.className = 'project-strip-pop';
-  strip.appendChild(pop);
   const label = document.createElement('div');
   label.className = 'project-strip-label';
-  strip.appendChild(label);
+  if (canHover) { strip.appendChild(pop); strip.appendChild(label); }
   let hoverItem = null;
 
   function placePop() {
@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     label.classList.remove('is-on');
   }
 
-  const COPIES = 3;
+  const COPIES = canHover ? 3 : 2;   // fewer copies on phones = fewer videos for the phone to handle
   for (let c = 0; c < COPIES; c++) {
     const set = document.createElement('div');
     set.className = 'project-strip-set';
@@ -228,10 +228,12 @@ document.addEventListener('DOMContentLoaded', () => {
         a.href = p.href;
         a.setAttribute('aria-label', p.title);
         if (c > 0) a.tabIndex = -1;
-        a.addEventListener('pointerenter', () => showPop(a, p));
-        a.addEventListener('pointerleave', () => hidePop(a));
-        a.addEventListener('focus', () => showPop(a, p));
-        a.addEventListener('blur', () => hidePop(a));
+        if (canHover) {
+          a.addEventListener('pointerenter', () => showPop(a, p));
+          a.addEventListener('pointerleave', () => hidePop(a));
+          a.addEventListener('focus', () => showPop(a, p));
+          a.addEventListener('blur', () => hidePop(a));
+        }
         if (p.href.split('?')[0] === here) {      // the part after "?" doesn't count: on the collection page all its projects are "current"
            a.classList.add('is-current'); a.setAttribute('aria-current', 'page'); }
         let el;
@@ -271,8 +273,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let speed = reduce ? 0 : S.speedPxPerSec;
   let hovering = false;
   let last = performance.now();
-  strip.addEventListener('pointerenter', () => { hovering = true; });
-  strip.addEventListener('pointerleave', () => { hovering = false; });
+  if (canHover) {
+    strip.addEventListener('pointerenter', () => { hovering = true; });
+    strip.addEventListener('pointerleave', () => { hovering = false; });
+  }
 
   const firstSet = track.firstElementChild;
   let cur = speed;                                    // current speed, eased
