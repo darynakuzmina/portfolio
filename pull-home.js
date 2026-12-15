@@ -17,7 +17,8 @@
   const SETTINGS = {
     homeUrl: 'index.html',
     resistance: 0.8,     // 1 = the sheet follows the wheel 1:1, lower = heavier
-    touchResistance: 1,  // the same for a finger (1 = the sheet sticks to your finger)
+    touchResistance: 2.2, // phones: how far the sheet moves per px of finger travel (1 = sticks to the finger, higher = lifts faster)
+    touchBoost: 1.6,      // phones: it lifts faster and faster the higher it already is (0 = constant speed)
     maxStep: 28,         // the most one wheel tick can move the sheet (px): a hard scroll can't fling it away
     follow: 0.22,        // how smoothly the sheet follows (0.1 slow .. 0.5 snappy)
     startOpacity: 0.25,  // how faded the homepage is when the pull begins
@@ -258,7 +259,8 @@
       freeze();
     }
     if (e.cancelable) e.preventDefault();
-    goal = Math.max(0, Math.min(window.innerHeight, goal + dy * SETTINGS.touchResistance));
+    const gain = SETTINGS.touchResistance * (1 + SETTINGS.touchBoost * (goal / window.innerHeight));
+    goal = Math.max(0, Math.min(window.innerHeight, goal + dy * gain));
     if (goal === 0) { touchPulling = false; unfreeze(); }
     else if (goal === window.innerHeight) { leaving = true; }
     run();

@@ -384,6 +384,32 @@ document.addEventListener('DOMContentLoaded', () => {
   document.head.appendChild(hideButton);
 
   if (!window.matchMedia('(hover: none)').matches) return;     // phones and tablets only
+  /* Phone-sized pictures: every picture is swapped for its small copy in the folder "m"
+     (made by make-mobile.sh); if a copy is missing the original is used. Animated GIFs
+     become small looping videos. */
+  const base = (u) => u.split('?')[0].split('/').pop().replace(/\.[^.]+$/, '');
+  document.querySelectorAll('.project-visuals img').forEach((img, i) => {
+    const orig = img.getAttribute('src');
+    if (!orig || /^data:/.test(orig)) return;
+    if (/\.gif(\?|$)/i.test(orig)) {
+      const v = document.createElement('video');
+      v.className = img.className;
+      v.setAttribute('style', img.getAttribute('style') || '');
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      const src = document.createElement('source');
+      src.src = orig; src.type = 'video/mp4';           // swapped for m/NAME.mp4 by the loader below
+      v.appendChild(src);
+      img.replaceWith(v);
+      return;
+    }
+    img.loading = 'lazy'; img.decoding = 'async';
+    const tries = ['m/' + base(orig) + '.p.jpg', 'm/' + base(orig) + '.p.png', orig];   // small jpg, small png, then the original
+    let k = 0;
+    img.addEventListener('error', () => { if (++k < tries.length) img.setAttribute('src', tries[k]); });
+    img.setAttribute('src', tries[0]);
+  });
+
   const videos = Array.from(document.querySelectorAll('.project-visuals video'));
   if (!videos.length) return;
 
