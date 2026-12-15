@@ -33,6 +33,14 @@
   const sheet = document.querySelector('.screen-wrap');
   if (!detail || !sheet) return;
 
+  /* PHONES AND TABLETS: no pull-to-homepage at all. The page is a plain, normal scrolling page
+     (use the Back button / swipe back to leave). No preview of the homepage is ever created,
+     and any left over from an older version of this file is removed. */
+  if (window.matchMedia('(hover: none)').matches || window.matchMedia('(max-width: 700px)').matches) {
+    document.querySelectorAll('body > iframe').forEach((f) => f.remove());
+    return;
+  }
+
   /* What scrolls? Looked up, not assumed: the first of these that really has
      a scrollbar-less scroll area with more content than fits. (Which one it
      is depends on the screen size and on which CSS is in your style.css.)
