@@ -411,8 +411,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = setTimeout(go, 7000);
     v.addEventListener('loadeddata', go, { once: true });
     v.addEventListener('error', go, { once: true });
-    srcs.forEach(([s, u]) => { if (u) s.setAttribute('src', u); });
-    if (own) v.setAttribute('src', own);
+    /* phone-sized copy of the video (made by make-mobile.sh) if there is one, else the original */
+    const mob = (u) => 'm/' + u.split('?')[0].split('/').pop().replace(/\.[^.]+$/, '.mp4');
+    const first = (srcs[0] && srcs[0][1]) || own;
+    if (first && !v.poster) v.poster = mob(first).replace(/\.mp4$/, '.jpg');
+    srcs.forEach(([s, u]) => {
+      if (!u) return;
+      s.setAttribute('src', mob(u));
+      s.addEventListener('error', () => {            // no phone copy: use the original file
+        if (s.getAttribute('src') !== u) { s.setAttribute('src', u); try { v.load(); } catch (e) { /* ignore */ } }
+      });
+    });
+    if (own) {
+      v.setAttribute('src', mob(own));
+      v.addEventListener('error', () => {
+        if (v.getAttribute('src') !== own) { v.setAttribute('src', own); try { v.load(); } catch (e) { /* ignore */ } }
+      });
+    }
     v.preload = 'auto';
     try { v.load(); } catch (e) { go(); }
   }
