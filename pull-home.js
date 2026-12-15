@@ -91,20 +91,6 @@
   /* ---- the preview of the homepage ---- */
   function makeFrame() {
     if (frame) return;
-    if (matchMedia('(hover: none)').matches) {
-      /* phones: NOT the real homepage (far too heavy). A plain light layer is revealed
-         instead, and the real homepage opens when the sheet is all the way up. */
-      frame = document.createElement('div');
-      frame.setAttribute('aria-hidden', 'true');
-      frame.textContent = 'Home';
-      frame.style.cssText =
-        'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:1;display:flex;' +
-        'align-items:center;justify-content:center;font:600 1.1rem Inter,Arial,sans-serif;' +
-        'color:#8a8a85;pointer-events:none;opacity:0;visibility:hidden;background:#fff;';
-      frameReady = true;
-      document.body.appendChild(frame);
-      return;
-    }
     frame = document.createElement('iframe');
     frame.src = SETTINGS.homeUrl;
     frame.setAttribute('aria-hidden', 'true');
@@ -169,7 +155,7 @@
     pull += (goal - pull) * SETTINGS.follow;
     if (Math.abs(goal - pull) < 0.5) pull = goal;
     draw();
-    if (leaving && pull >= window.innerHeight - 1) { takeOver(); return; }
+    if (leaving && pull >= window.innerHeight - 1) { if (isTouch) goHome(); else takeOver(); return; }
     if (pull !== goal) raf = requestAnimationFrame(tick);
     else if (pull === 0) cleanup();
   }
@@ -184,7 +170,6 @@
 
   /* The preview becomes the real page: no navigation, nothing restarts. */
   function takeOver() {
-    if (frame && frame.tagName !== 'IFRAME') { goHome(); return; }
     let doc;
     try { doc = frameReady && frame.contentDocument; } catch (err) { doc = null; }
     if (!doc || !doc.head) { goHome(); return; }

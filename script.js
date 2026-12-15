@@ -387,6 +387,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const videos = Array.from(document.querySelectorAll('.project-visuals video'));
   if (!videos.length) return;
 
+  /* Load the videos ONE AT A TIME, top to bottom (instead of all at once fighting for the
+     connection), and let pictures further down wait until you get near them. The first
+     video appears much sooner this way. */
+  document.querySelectorAll('.project-visuals img').forEach((img, i) => {
+    if (i > 1) { img.loading = 'lazy'; img.decoding = 'async'; }
+  });
+  const pending = videos.map((v) => {
+    const srcs = Array.from(v.querySelectorAll('source')).map((s) => [s, s.getAttribute('src')]);
+    const own = v.getAttribute('src');
+    srcs.forEach(([s]) => s.removeAttribute('src'));
+    if (own) v.removeAttribute('src');
+    v.preload = 'none';
+    try { v.load(); } catch (e) { /* ignore */ }
+    return { v, srcs, own };
+  });
+  function loadNext() {
+    const item = pending.shift();
+    if (!item) return;
+    const { v, srcs, own } = item;
+    let moved = false;
+    const go = () => { if (moved) return; moved = true; clearTimeout(t); loadNext(); };
+    const t = setTimeout(go, 7000);
+    v.addEventListener('loadeddata', go, { once: true });
+    v.addEventListener('error', go, { once: true });
+    srcs.forEach(([s, u]) => { if (u) s.setAttribute('src', u); });
+    if (own) v.setAttribute('src', own);
+    v.preload = 'auto';
+    try { v.load(); } catch (e) { go(); }
+  }
+  loadNext();
+
   const inView = new Set();
   const tryPlay = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
 

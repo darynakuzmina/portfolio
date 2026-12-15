@@ -162,7 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(reveal, 5000);   // never wait longer than this, even if a file is slow or missing
 
   /* Every card keeps its own proportions: same height, own width. */
-  const cards = queue.map(({ project, media }) => {
+  const cards = queue.map(({ project, media: media0 }) => {
+    let media = media0;
     const a = document.createElement('a');
     a.className = 'ring-card';
     a.href = project.href;
@@ -173,6 +174,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const card = { el: a, project, aspect: 0.8, angle: 0, half: 10 };
     let mediaEl;
+    /* hidden preview on a phone: stills instead of videos (light), same look */
+    if (inPreview && media.video && matchMedia('(hover: none)').matches) {
+      media = { img: media.video.replace(/-card\.mp4$/, '-poster.jpg') };
+    }
     if (media.video) {
       mediaEl = document.createElement('video');
       mediaEl.autoplay = !inPreview; mediaEl.muted = true; mediaEl.loop = true;
