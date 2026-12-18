@@ -240,13 +240,16 @@ document.addEventListener('DOMContentLoaded', () => {
       '.bio br{display:none}.bio br.m-br{display:inline}.bio{max-width:none;margin-right:0}' +
       '.header{padding:1.1rem 5vw 0.6rem}' +
       /* the CV button moves to the bottom right, the power button and the welcome line are gone */
-      '.footer .cv-button{position:static;grid-area:1/3;align-self:center;justify-self:end;margin:0}' +
+      '.footer .cv-button{position:static;grid-area:1/3/3/4;align-self:center;justify-self:end;margin:0}' +
       '.power-button,.footer-welcome{display:none}' +
-      '.footer{grid-template-columns:1fr auto 1fr;gap:0 0.8rem;align-items:center;padding:0.5rem 5vw 1.4rem;font-size:0.72rem}' +
+      '.footer{grid-template-columns:1fr auto 1fr;gap:0.15rem 0.8rem;align-items:center;padding:0.5rem 5vw 1.4rem;font-size:0.72rem}' +
       '.footer-logo{grid-area:1/1;justify-self:start}.footer-logo img{height:2rem}' +
       '.footer-name{font-size:0.85rem;grid-area:1/1;justify-self:start;margin:0}' +
-      '.footer-email{font-size:0.85rem;text-align:center;justify-self:center;margin:0;grid-area:1/2}' +
+      '.footer-email{font-size:0.85rem;text-align:left;justify-self:start;margin:0;grid-area:2/1/3/3}' +
       '.footer-fun{display:none}' +
+      '.footer-name,.footer-email{font-weight:400}' +
+      /* phones: the name is replaced by a short line (change the words between the quotes) */
+      '.footer-name{font-size:0}.footer-name::before{content:"Let\\2019s work together:";font-size:0.85rem}' +
       '.header .bio{font-size:1rem;line-height:1.08}' +
     '}' +
     '.ring-hero.is-vertical{padding:0.3rem 0 0;min-height:0;overflow:visible}' +
