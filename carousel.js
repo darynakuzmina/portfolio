@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '.footer-fun{display:none}' +
       '.footer-name,.footer-email{font-weight:400}' +
       /* phones: the name is replaced by a short line (change the words between the quotes) */
-      '.footer-name{font-size:0}.footer-name::before{content:"Let\\2019s work together:";font-size:0.85rem}' +
+      '.footer-name{font-size:0}.footer-name::before{content:"Let\\2019s work together";font-size:0.85rem}' +
       '.header .bio{font-size:1rem;line-height:1.08}' +
     '}' +
     '.ring-hero.is-vertical{padding:0.3rem 0 0;min-height:0;overflow:visible}' +
@@ -759,6 +759,12 @@ document.addEventListener('DOMContentLoaded', () => {
    again in that case. */
 window.addEventListener('pageshow', (e) => {
   if (!e.persisted) return;
+  /* The browser's own Back button brings back the page frozen exactly as it was when you
+     left (cards mid-flight, videos asleep). That is unreliable on phones, so start the
+     homepage fresh instead: hide the broken frame at once and reload. */
+  document.documentElement.style.visibility = 'hidden';
+  location.reload();
+  return;
   const parts = ['.header', '.hero', '.footer']
     .map((s) => document.querySelector(s))
     .filter(Boolean);
